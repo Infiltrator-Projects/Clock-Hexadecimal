@@ -1,25 +1,19 @@
-# Hexadecimal clock — model
+# Reading the Hexadecimal Day Clock
 
-**Stable ID:** `hexadecimal` · **Kind:** `clock`
+The digits use 0–9 and A–F, where A is ten and F is fifteen. Each successive digit represents a power of 16. The value runs from 0000 at local midnight to FFFF just before the next midnight. A tick is 86400/65536 ordinary seconds, or 1.318359375 seconds.
 
-## Defined behaviour
+06:00 corresponds to 4000. Noon to 8000. 18:00 to C000. The displayed value is a fraction of the day, not a hexadecimal encoding of three separate civil clock fields.
 
-Exact hexadecimal partition of the civil day for any representable input instant.
+## Calculation
 
-**Historical interpretation:** Mathematical day/clock display.
+The clock computes floor(local day phase × 65536 / 86400000000) with the phase in microseconds. It formats the result as four uppercase hexadecimal digits. It schedules the following tick boundary using ceiling division, then rounds the remaining microseconds up to milliseconds.
 
-**Fidelity boundary:** Modern representation, not a claimed historical practice.
+## Limits
 
-This resource owns its clock rendering and next visible update boundary. The clock's display mode must not be confused with Common's elapsed-duration projection. Required location inputs must be validated, and unsupported solar events must not be fabricated. Model accuracy must not be overstated beyond this documented interpretation.
+It uses local civil time and a fixed 24-hour model day. The seconds and vertical flags do not change the four-digit notation. It neither reconstructs historical timekeeping nor needs geographic coordinates.
 
-## Implementation status
+## Background
 
-This repository contains the independent provider, build configuration and tests; current package tools are supplied by the pinned Common submodule. Historical extraction records remain in SOURCE.md.
+This is a mathematical modern day partition, distinct from binary civil-field clocks and the historical French decimal clock.
 
-## Source documentation
-
-[Calendar's clock model matrix](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md) · [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md) · [Runtime ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).

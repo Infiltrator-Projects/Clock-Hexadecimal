@@ -1,7 +1,9 @@
-# Hexadecimal Day Clock
+# How the clock works
 
-Provider-specific clock semantics remain local. The C ABI and reusable arithmetic are consumed through Common 1.19.81 at a99ef676b0e43c7e645c81756e3fd38be0a54406, linked from its authoritative submodule rather than copied. Offline native install includes the pinned sources; original accuracy tests remain mandatory.
+The [entry points](../src/provider.cpp) expose immutable metadata and two callbacks. The provider validates input before calculating a reading. The [formatter](../src/format.hpp) measures the UTF-8 bytes before committing any output. A buffer needs the entire label plus its final zero byte. Failed calls preserve the previous buffer and length.
 
-## Implementation language
+[Clock rules](../src/clock.hpp) select the next visible transition from the supplied instant. Timers are positive integral milliseconds. All evaluation state is private to the call. There is no heap, file access, global locale or background polling thread.
 
-The clock provider and its arithmetic remain ISO C11: they require no C++ runtime, exception machinery or dynamic resource ownership. C exports preserve the exact Common temporal ABI. Builds link against the pinned Common gitlink (a99ef676b0e43c7e645c81756e3fd38be0a54406) and must pass the native output, accuracy, package and upgrade checks before publication.
+The clock computes floor(local day phase × 65536 / 86400000000) with the phase in microseconds. It formats the result as four uppercase hexadecimal digits. It schedules the following tick boundary using ceiling division, then rounds the remaining microseconds up to milliseconds.
+
+[The ABI check](../tools/check-elf.sh) fails the build on unexpected exports, imports, shared libraries or startup hooks. The final Debian payload is extracted and tested again.
