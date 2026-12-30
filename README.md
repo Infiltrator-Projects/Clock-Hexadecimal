@@ -2,11 +2,8 @@
 
 A hexadecimal day encodes a fraction in base sixteen. Designs using hexadecimal digits for conventional hours are different from this fixed grid. The four-digit convention here treats the day as a sixteen-bit counter.
 
-The InfiltratorOS clock resource `hexadecimal` implements the [Hexadecimal Day Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS clock resource `hexadecimal` implements the rules in the [Hexadecimal Day Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify

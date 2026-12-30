@@ -1,6 +1,6 @@
 # Hexadecimal Day Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 A hexadecimal day encodes a fraction in base sixteen. Designs using hexadecimal digits for conventional hours are different from this fixed grid. The four-digit convention here treats the day as a sixteen-bit counter.
 
