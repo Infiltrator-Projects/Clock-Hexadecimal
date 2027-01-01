@@ -23,3 +23,7 @@ The portable resource is `build/Hexadecimal Day Clock.so`. Use `make deb` in a c
 ## Model boundary
 
 This is a specified digital convention. Attribution of other hexadecimal or tonal timekeeping proposals does not imply that they used these exact boundaries.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Hexadecimal Day.so` and `/System/Resources/Manuals/Clocks/Hexadecimal Day.pdf`. The package identifier remains `clock-hexadecimal`.
